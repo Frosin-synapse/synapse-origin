@@ -50,3 +50,68 @@
  .areas.parts{grid-template-columns:repeat(2,1fr)}
  .areas.parts li{border-bottom:1px solid var(--line)}
 }
+
+/* SO Promo layout fixes, 11 Dec 2026 */
+body.so-promo .kind {
+  padding-left: 0.55rem;
+  padding-right: 0.55rem;
+  border-color: var(--ink);
+}
+body.so-promo .write {
+  padding: 0.9rem 1.4rem;
+}
+body.so-promo .rates .featured {
+  background: rgba(27, 25, 22, 0.045);
+}
+body.so-promo .rates .featured {
+  flex-wrap: wrap;
+}
+body.so-promo .bundle-tag {
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+@media (min-width: 720px) {
+  body.so-promo .reels {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  body.so-promo .hero-note {
+    align-self: end;
+  }
+  body.so-promo .steps li:last-child {
+    grid-column: 1 / -1;
+  }
+  body.so-promo .rates .featured {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+body.so-promo .steps li:last-child p {
+  max-width: none;
+}
+
+body.so-promo .rates .featured {
+  flex-direction: column;
+  align-items: stretch;
+}
+body.so-promo .rate-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+}
+@media (min-width: 900px) {
+  body.so-promo .rate-line {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+}

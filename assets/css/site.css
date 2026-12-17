@@ -8,7 +8,7 @@
 .hero-so .hero-note{margin-top:1.4rem}
 .hero-so .cta{display:flex;flex-wrap:wrap;gap:.75rem}
 .ghost{display:inline-flex;align-items:center;min-height:48px;padding:.7rem 1.15rem;border:2px solid var(--ink);color:var(--ink);font-weight:600;text-decoration:none}
-.ghost:hover{background:var(--ink);color:var(--paper)}
+.ghost:hover{background:var(--ink);color:var(--paper);text-decoration:none}
 .areas{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;gap:0}
 .areas li{padding:1.25rem 0;border-top:1px solid var(--line)}
 .areas li:last-child{border-bottom:1px solid var(--line)}

@@ -189,24 +189,25 @@
 
         <section id="prices" aria-labelledby="prices-title">
           <h2 id="prices-title">Prices</h2>
-          <p class="section-lead">Singapore dollars.</p>
+          <p class="section-lead">Singapore dollars. US dollar figures are approximate.</p>
           <ul class="rates">
             <li class="featured">
               <span class="bundle-tag">Bundle</span>
               <span class="rate-line">
                 <span>Three reels of variable length, each up to 40 seconds, to suit your needs</span>
-                <strong>S$200</strong>
+                <strong>S$200 <span class="usd" data-sgd="200">(~US$154)</span></strong>
               </span>
             </li>
             <li>
               <span>15-second reel</span>
-              <strong>S$80</strong>
+              <strong>S$80 <span class="usd" data-sgd="80">(~US$61)</span></strong>
             </li>
             <li>
               <span>30-second reel</span>
-              <strong>S$120</strong>
+              <strong>S$120 <span class="usd" data-sgd="120">(~US$92)</span></strong>
             </li>
           </ul>
+          <p class="fx-note" id="fx-note">1 SGD = 0.77 USD · reference rate</p>
         </section>
 
         <section id="how" aria-labelledby="how-title">
@@ -253,5 +254,134 @@
         <p><a href="mailto:frosin@synapseorigin.com">frosin@synapseorigin.com</a> &middot; <a href="../">Synapse Origin</a></p>
       </footer>
     </div>
+    <script>
+      (function () {
+        var FALLBACK_RATE = 0.768;
+        var CACHE_KEY = "so-promo-sgd-usd";
+        var MAX_AGE_MS = 24 * 60 * 60 * 1000;
+        var FEEDS = [
+          {
+            url: "https://api.frankfurter.dev/v1/latest?base=SGD&symbols=USD",
+            read: function (data) {
+              return data && data.rates ? data.rates.USD : null;
+            }
+          },
+          {
+            url: "https://api.frankfurter.dev/v2/rates?base=SGD&quotes=USD",
+            read: function (data) {
+              return data && data[0] ? data[0].rate : null;
+            }
+          },
+          {
+            url: "https://open.er-api.com/v6/latest/SGD",
+            read: function (data) {
+              return data && data.result === "success" && data.rates ? data.rates.USD : null;
+            }
+          }
+        ];
+
+        function validRate(rate) {
+          return typeof rate === "number" && isFinite(rate) && rate > 0.4 && rate < 1.2;
+        }
+
+        function formatUsd(sgd, rate) {
+          return "(~US$" + Math.round(sgd * rate) + ")";
+        }
+
+        function formatNote(rate, kind) {
+          var line = "1 SGD = " + rate.toFixed(2) + " USD";
+          if (kind === "live") return line + " · updated every 24h";
+          if (kind === "stored") return line + " · last stored rate (live feed unavailable)";
+          return line + " · reference rate (live feed unavailable)";
+        }
+
+        function applyRate(rate, kind) {
+          var nodes = document.querySelectorAll("#prices .usd[data-sgd]");
+          for (var i = 0; i < nodes.length; i++) {
+            var sgd = Number(nodes[i].getAttribute("data-sgd"));
+            if (sgd) nodes[i].textContent = formatUsd(sgd, rate);
+          }
+          var note = document.getElementById("fx-note");
+          if (note) note.textContent = formatNote(rate, kind);
+        }
+
+        function readCache() {
+          try {
+            var raw = localStorage.getItem(CACHE_KEY);
+            if (!raw) return null;
+            var data = JSON.parse(raw);
+            if (!data || !validRate(data.rate) || typeof data.fetchedAt !== "number") return null;
+            return data;
+          } catch (err) {
+            return null;
+          }
+        }
+
+        function writeCache(rate) {
+          try {
+            localStorage.setItem(
+              CACHE_KEY,
+              JSON.stringify({ rate: rate, fetchedAt: Date.now() })
+            );
+          } catch (err) {}
+        }
+
+        function fetchJson(url) {
+          var controller = typeof AbortController === "function" ? new AbortController() : null;
+          var timer = controller
+            ? setTimeout(function () {
+                controller.abort();
+              }, 8000)
+            : null;
+          return fetch(url, controller ? { signal: controller.signal } : undefined)
+            .then(function (res) {
+              if (!res.ok) throw new Error("bad status");
+              return res.json();
+            })
+            .then(function (data) {
+              if (timer) clearTimeout(timer);
+              return data;
+            })
+            .catch(function (err) {
+              if (timer) clearTimeout(timer);
+              throw err;
+            });
+        }
+
+        function fetchLiveRate() {
+          var index = 0;
+          function next() {
+            if (index >= FEEDS.length) return Promise.reject(new Error("no feed"));
+            var feed = FEEDS[index++];
+            return fetchJson(feed.url)
+              .then(function (data) {
+                var rate = feed.read(data);
+                if (!validRate(rate)) throw new Error("bad rate");
+                return rate;
+              })
+              .catch(function () {
+                return next();
+              });
+          }
+          return next();
+        }
+
+        var cached = readCache();
+        if (cached && Date.now() - cached.fetchedAt < MAX_AGE_MS) {
+          applyRate(cached.rate, "live");
+          return;
+        }
+
+        fetchLiveRate()
+          .then(function (rate) {
+            writeCache(rate);
+            applyRate(rate, "live");
+          })
+          .catch(function () {
+            if (cached && validRate(cached.rate)) applyRate(cached.rate, "stored");
+            else applyRate(FALLBACK_RATE, "fallback");
+          });
+      })();
+    </script>
   </body>
 </html>

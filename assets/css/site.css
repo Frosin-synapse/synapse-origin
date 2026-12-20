@@ -146,3 +146,25 @@ body.so-promo .benefit .support {
   font-size: 1.0625rem;
   line-height: 1.55;
 }
+
+body.so-promo .rates li > span,
+body.so-promo .rate-line > span {
+  min-width: 0;
+}
+body.so-promo .rates strong {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+body.so-promo .rates .usd {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+body.so-promo .fx-note {
+  margin: 0.85rem 0 0;
+  max-width: 38rem;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}

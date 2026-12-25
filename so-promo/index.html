@@ -63,60 +63,79 @@
       </div>
     </header>
 
-    <div class="page">
-      <main id="content">
-        <p class="back">
-          <a href="../"><span class="back-arrow" aria-hidden="true">&larr;</span><span>Synapse Origin</span></a>
-        </p>
+    <main id="content">
+      <section class="band band--tight" aria-labelledby="hero-title">
+        <div class="container">
+          <p class="back">
+            <a href="../"><span class="back-arrow" aria-hidden="true">&larr;</span><span>Synapse Origin</span></a>
+          </p>
 
-        <section class="promo-hero" aria-labelledby="hero-title">
-          <div>
-            <p class="kicker">Instagram &middot; TikTok &middot; Facebook</p>
-            <h1 id="hero-title">Custom reels from the photos and clips you already have.</h1>
-            <p class="lede">
-              Every reel is customized to your needs from your own photos or clips, so it fits your brand. You don't need a new shoot.
-            </p>
-            <div class="cta">
-              <a class="btn btn--primary" id="promo-watch-cta" href="#samples">
-                <span>Watch 6 sample reels</span>
-                <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </a>
-              <a class="btn btn--ghost" id="promo-brief-cta" href="#contact">Start a reel brief</a>
-            </div>
-            <div class="promo-hero-meta" aria-label="Key studio promises">
-              <span><i class="dot-sep" aria-hidden="true"></i>Free 5&ndash;6s preview first</span>
-              <span><i class="dot-sep" aria-hidden="true"></i>2&ndash;5 day turnaround</span>
-              <span><i class="dot-sep" aria-hidden="true"></i>Pay via PayNow once happy</span>
-            </div>
-          </div>
-
-          <div class="promo-hero-preview">
-            <a class="promo-hero-preview-frame" href="#samples" aria-label="Jump to sample reels starting with Bakery">
-              <img src="../assets/so-promo/posters/bakery.jpg" width="420" height="653" alt="Bakery vertical promo reel preview" />
-              <div class="promo-hero-preview-overlay">
-                <div class="promo-hero-preview-top">
-                  <span>Studio Sample</span>
-                  <span>9:16 HD</span>
-                </div>
-                <div class="promo-hero-preview-bottom">
-                  <div>
-                    <strong>Bakery</strong>
-                    <small>Watch all 6 sample reels</small>
-                  </div>
-                  <span class="preview-play-circle" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                      <polygon points="8,5 19,12 8,19"></polygon>
-                    </svg>
-                  </span>
-                </div>
+          <div class="promo-hero">
+            <div>
+              <p class="kicker">Instagram &middot; TikTok &middot; Facebook</p>
+              <h1 id="hero-title">Custom reels from the photos and clips you already have.</h1>
+              <p class="lede">
+                Every reel is customized to your needs from your own photos or clips, so it fits your brand. You don't need a new shoot.
+              </p>
+              <div class="cta">
+                <a class="btn btn--primary" id="promo-watch-cta" href="#samples">
+                  <span>Watch 6 sample reels</span>
+                  <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+                <a class="btn btn--ghost" id="promo-brief-cta" href="#contact">Start a reel brief</a>
               </div>
-            </a>
-          </div>
-        </section>
+              <div class="promo-hero-meta" aria-label="Key studio promises">
+                <span><i class="dot-sep" aria-hidden="true"></i>Free 5&ndash;6s preview first</span>
+                <span><i class="dot-sep" aria-hidden="true"></i>2&ndash;5 day turnaround</span>
+                <span><i class="dot-sep" aria-hidden="true"></i>Pay via PayNow once happy</span>
+              </div>
+            </div>
 
-        <section aria-labelledby="benefit-title" data-reveal>
+            <div class="hero-stage">
+              <div class="hero-stage-stack">
+                <a class="hero-monitor" href="#samples" aria-label="Jump to sample reels starting with Bakery">
+                  <div class="hero-monitor-screen">
+                    <video
+                      data-ambient-reel
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                      poster="../assets/so-promo/posters/bakery.jpg"
+                      width="1080"
+                      height="1920"
+                    >
+                      <source src="../assets/so-promo/videos/bakery-sample-1080p.mp4" type="video/mp4" />
+                    </video>
+                    <div class="hero-monitor-hud">
+                      <div class="hero-monitor-top">
+                        <span class="monitor-chip">Studio Sample</span>
+                        <span class="monitor-chip">9:16 HD</span>
+                      </div>
+                      <div class="hero-monitor-bottom">
+                        <div>
+                          <strong>Bakery</strong>
+                          <small>Watch all 6 reels</small>
+                        </div>
+                        <span class="monitor-play-circle" aria-hidden="true">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="8,5 19,12 8,19"></polygon>
+                          </svg>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band band--divider" aria-labelledby="benefit-title">
+        <div class="container">
           <div class="pillars-band">
             <div class="pillars-lead">
               <p class="kicker">How we craft each reel</p>
@@ -150,21 +169,30 @@
               </li>
             </ul>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section id="samples" aria-labelledby="samples-title" data-reveal>
+      <section id="samples" class="band band--stage" aria-labelledby="samples-title">
+        <div class="container">
           <div class="section-header section-header--split">
             <div>
-              <p class="kicker">Portfolio &amp; Demos</p>
+              <p class="kicker">Screening Room &middot; 6 Samples</p>
               <h2 id="samples-title">Samples</h2>
             </div>
             <p class="section-lead">
-              Six sample reels, so you can see the picture and the pace. They stay quiet until you press play.
+              Six sample reels, so you can see the picture and the pace. Hover to preview silently, or click to play with sound.
             </p>
           </div>
 
+          <div class="reel-filters" role="group" aria-label="Filter sample reels by category">
+            <button class="filter-btn" id="filter-all" type="button" data-filter="all" aria-pressed="true">All 6 reels</button>
+            <button class="filter-btn" id="filter-food" type="button" data-filter="food-retail" aria-pressed="false">Food &amp; Retail</button>
+            <button class="filter-btn" id="filter-story" type="button" data-filter="story-heritage" aria-pressed="false">Story &amp; Heritage</button>
+            <button class="filter-btn" id="filter-services" type="button" data-filter="services" aria-pressed="false">Services &amp; Announcements</button>
+          </div>
+
           <div class="reels-grid">
-            <figure class="reel-card">
+            <figure class="reel-card" data-category="food-retail">
               <div class="reel-card-head">
                 <span class="reel-badge reel-badge--studio">Studio sample</span>
                 <span class="reel-format">1080p &middot; 9:16</span>
@@ -188,6 +216,7 @@
                     </svg>
                   </span>
                 </button>
+                <span class="reel-hover-hint">Click to play with sound</span>
               </div>
               <figcaption>
                 <h3>Bakery</h3>
@@ -195,7 +224,7 @@
               </figcaption>
             </figure>
 
-            <figure class="reel-card">
+            <figure class="reel-card" data-category="services">
               <div class="reel-card-head">
                 <span class="reel-badge reel-badge--demo">Demo</span>
                 <span class="reel-format">1080p &middot; 9:16</span>
@@ -219,6 +248,7 @@
                     </svg>
                   </span>
                 </button>
+                <span class="reel-hover-hint">Click to play with sound</span>
               </div>
               <figcaption>
                 <h3>Lash and nail</h3>
@@ -226,7 +256,7 @@
               </figcaption>
             </figure>
 
-            <figure class="reel-card">
+            <figure class="reel-card" data-category="food-retail">
               <div class="reel-card-head">
                 <span class="reel-badge reel-badge--demo">Demo</span>
                 <span class="reel-format">1080p &middot; 9:16</span>
@@ -251,6 +281,7 @@
                     </svg>
                   </span>
                 </button>
+                <span class="reel-hover-hint">Click to play</span>
               </div>
               <figcaption>
                 <h3>Chinese New Year through the decades</h3>
@@ -258,7 +289,7 @@
               </figcaption>
             </figure>
 
-            <figure class="reel-card">
+            <figure class="reel-card" data-category="story-heritage">
               <div class="reel-card-head">
                 <span class="reel-badge reel-badge--demo">Demo</span>
                 <span class="reel-format">1080p &middot; 9:16</span>
@@ -282,6 +313,7 @@
                     </svg>
                   </span>
                 </button>
+                <span class="reel-hover-hint">Click to play with sound</span>
               </div>
               <figcaption>
                 <h3>Passed Down</h3>
@@ -289,7 +321,7 @@
               </figcaption>
             </figure>
 
-            <figure class="reel-card">
+            <figure class="reel-card" data-category="services">
               <div class="reel-card-head">
                 <span class="reel-badge reel-badge--demo">Demo</span>
                 <span class="reel-format">1080p &middot; 9:16</span>
@@ -313,6 +345,7 @@
                     </svg>
                   </span>
                 </button>
+                <span class="reel-hover-hint">Click to play with sound</span>
               </div>
               <figcaption>
                 <h3>We've Moved</h3>
@@ -320,7 +353,7 @@
               </figcaption>
             </figure>
 
-            <figure class="reel-card">
+            <figure class="reel-card" data-category="story-heritage">
               <div class="reel-card-head">
                 <span class="reel-badge reel-badge--demo">Demo</span>
                 <span class="reel-format">480p &middot; 9:16</span>
@@ -344,6 +377,7 @@
                     </svg>
                   </span>
                 </button>
+                <span class="reel-hover-hint">Click to play with sound</span>
               </div>
               <figcaption>
                 <h3>Singapore River: Where Singapore Began</h3>
@@ -351,9 +385,11 @@
               </figcaption>
             </figure>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section id="prices" class="section-divider" aria-labelledby="prices-title" data-reveal>
+      <section id="prices" class="band" aria-labelledby="prices-title">
+        <div class="container">
           <div class="section-header section-header--split">
             <div>
               <p class="kicker">Transparent Rates</p>
@@ -433,9 +469,11 @@
           </ul>
 
           <p class="fx-note" id="fx-note">1 SGD = 0.77 USD &middot; reference rate</p>
-        </section>
+        </div>
+      </section>
 
-        <section id="how" class="section-divider" aria-labelledby="how-title" data-reveal>
+      <section id="how" class="band band--divider" aria-labelledby="how-title">
+        <div class="container">
           <div class="section-header section-header--split">
             <div>
               <p class="kicker">Simple Process</p>
@@ -478,9 +516,11 @@
               </p>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section id="contact" class="section-divider" aria-labelledby="contact-title" data-reveal>
+      <section id="contact" class="band band--divider" aria-labelledby="contact-title">
+        <div class="container">
           <div class="section-header">
             <p class="kicker">Start a Reel</p>
             <h2 id="contact-title">Contact</h2>
@@ -546,9 +586,9 @@
               </form>
             </div>
           </div>
-        </section>
-      </main>
-    </div>
+        </div>
+      </section>
+    </main>
 
     <footer class="site-footer">
       <div class="site-footer-inner">

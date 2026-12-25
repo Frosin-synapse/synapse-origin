@@ -4,54 +4,136 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#f4f0e7" />
+    <meta name="theme-color" content="#f5f1e8" />
     <title>Software branch — Synapse Origin</title>
-    <meta name="description" content="The software branch of Synapse Origin in Singapore mainly works on apps and small plugins." />
+    <meta
+      name="description"
+      content="The software branch of Synapse Origin in Singapore mainly works on apps and small plugins. First project: Synapse Ensemble, coming soon."
+    />
+    <meta property="og:title" content="Software branch — Synapse Origin" />
+    <meta property="og:description" content="Apps and small plugins from Synapse Origin in Singapore. First project: Synapse Ensemble, coming soon." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://synapseorigin.com/software/" />
+    <link rel="canonical" href="https://synapseorigin.com/software/" />
     <link rel="icon" href="../assets/img/favicon-64.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
     <link rel="stylesheet" href="../assets/css/styles.css" />
     <link rel="stylesheet" href="../assets/css/site.css" />
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
-    <div class="page">
-      <header class="letterhead">
+
+    <header class="site-header">
+      <div class="site-header-inner">
         <a class="brand-link" href="../" aria-label="Synapse Origin, home">
-          <img src="../assets/img/synapse-origin-logo-animated.gif" width="52" height="52" alt="" />
-          <span class="brand"><span class="wordmark" style="display:block">Software branch</span><span class="where" style="display:block">by Synapse Origin, Singapore</span></span>
+          <img src="../assets/img/synapse-origin-logo.png" width="38" height="38" alt="" />
+          <span class="brand-meta">
+            <span class="wordmark">Software branch</span>
+            <span class="where">by Synapse Origin, Singapore</span>
+          </span>
         </a>
-        <nav aria-label="Main">
-          <a href="../software/">Software</a>
+
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <a href="../">Home</a>
+          <a href="../software/" aria-current="page">Software</a>
           <a href="../novel-studio/">Novel Studio</a>
-          <a href="../video/">Video generation</a>
-          <a href="../so-promo/">SO Promo Studio</a>
-          <a href="../">Synapse Origin</a>
+          <a href="../video/">Video</a>
+          <a class="nav-cta" href="../so-promo/">SO Promo Studio</a>
         </nav>
-      </header>
+      </div>
+    </header>
 
-      <main id="content">
-        <p class="back"><a href="../">&larr; Synapse Origin</a></p>
-        <section class="hero" aria-labelledby="hero-title" style="margin-top:1.2rem;padding-top:0">
-          <div class="hero-title">
-            <p class="kicker">Software</p>
-            <h1 id="hero-title" class="studio-title">Software branch</h1>
+    <main id="content">
+      <section class="band band--tight" aria-labelledby="hero-title">
+        <div class="container">
+          <p class="back">
+            <a href="../"><span class="back-arrow" aria-hidden="true">&larr;</span><span>Synapse Origin</span></a>
+          </p>
+
+          <div class="branch-hero">
+            <div>
+              <span class="status-label status-label--upcoming">Upcoming &middot; Software</span>
+              <h1 id="hero-title">Software branch</h1>
+              <p class="lede">
+                The software branch of Synapse Origin mainly works on apps and small plugins. Our first software project, Synapse Ensemble, is coming soon.
+              </p>
+              <div class="cta">
+                <a class="btn btn--primary" href="mailto:frosin@synapseorigin.com?subject=Software%20branch">Get in touch by email</a>
+                <a class="btn btn--ghost" href="../">Back to all branches</a>
+              </div>
+            </div>
+
+            <aside class="milestone-card milestone-card--dark" aria-labelledby="milestone-title">
+              <span class="status-label status-label--accent-dark">First Project</span>
+              <h2 id="milestone-title">Synapse Ensemble</h2>
+              <p>Currently in progress under the Synapse Origin software branch. Details and early previews will be shared here as we approach release.</p>
+              <ul class="milestone-meta">
+                <li><span>Focus</span><strong>Apps &amp; small plugins</strong></li>
+                <li><span>Status</span><strong>Coming soon</strong></li>
+                <li><span>Location</span><strong>Singapore</strong></li>
+              </ul>
+            </aside>
           </div>
-          <div class="hero-note">
-            <p class="lede">The software branch of Synapse Origin mainly works on apps and small plugins. Our first software project, Synapse Ensemble, is coming soon.</p>
+        </div>
+      </section>
+
+      <section id="contact" class="band band--divider" aria-labelledby="contact-title">
+        <div class="container">
+          <div class="about-panel">
+            <div>
+              <p class="kicker">Contact</p>
+              <h2 id="contact-title">Reach Junxiong</h2>
+              <p>Interested in Synapse Ensemble or have a question about the software branch? Email is the way to reach us.</p>
+            </div>
+            <div>
+              <p class="who">Junxiong &middot; Software branch</p>
+              <div class="email-row">
+                <a class="email-link" href="mailto:frosin@synapseorigin.com?subject=Software%20branch">frosin@synapseorigin.com</a>
+                <button class="copy-btn" type="button" id="software-copy-email" data-copy-email="frosin@synapseorigin.com">Copy email</button>
+              </div>
+            </div>
           </div>
-        </section>
+        </div>
+      </section>
+    </main>
 
-        <section id="contact" aria-labelledby="contact-title">
-          <h2 id="contact-title">Contact</h2>
-          <p class="who">Junxiong</p>
-          <p class="email"><a href="mailto:frosin@synapseorigin.com?subject=Software%20branch">frosin@synapseorigin.com</a></p>
-          <p class="section-lead">Email is the way to reach us.</p>
-        </section>
-      </main>
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div>
+          <div class="footer-brand">
+            <img src="../assets/img/synapse-origin-logo.png" width="28" height="28" alt="" />
+            <strong>Software branch</strong>
+          </div>
+          <p class="footer-note">Software branch is part of Synapse Origin, Singapore. Run by Junxiong.</p>
+        </div>
+        <div class="footer-links-wrap">
+          <nav class="footer-nav" aria-label="Footer">
+            <a href="../">Synapse Origin</a>
+            <a href="../so-promo/">SO Promo Studio</a>
+            <a href="../novel-studio/">Novel Studio</a>
+            <a href="../video/">Video</a>
+          </nav>
+          <p class="footer-contact"><a href="mailto:frosin@synapseorigin.com">frosin@synapseorigin.com</a></p>
+        </div>
+      </div>
+    </footer>
 
-      <footer>
-        <p>Software branch is part of Synapse Origin, Singapore. Run by Junxiong.</p>
-        <p><a href="mailto:frosin@synapseorigin.com">frosin@synapseorigin.com</a> &middot; <a href="../">Synapse Origin</a></p>
-      </footer>
-    </div>
+    <script src="../assets/js/site.js" defer></script>
   </body>
 </html>

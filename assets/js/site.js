@@ -397,7 +397,7 @@
       pkg +
       (briefBusiness && briefBusiness.value.trim() ? " (" + briefBusiness.value.trim() + ")" : "");
     var body =
-      "Hi Junxiong,\n\n" +
+      "Hi,\n\n" +
       "I'd like to inquire about a promo reel from SO Promo Studio.\n\n" +
       "Package: " + pkg + "\n" +
       "Business / Brand: " + biz + "\n" +
